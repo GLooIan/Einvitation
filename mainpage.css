@@ -1,0 +1,692 @@
+/* ================================================================
+   CSS VARIABLES
+   ================================================================ */
+:root {
+  --terracotta:  #C6A15B;
+  --sienna:      #A9812E;
+  --dark-brown:  #7A2E27;
+  --cream:       #FBF0EC;
+  --gold-light:  #E9CD82;
+  --text-dark:   #5C231D;
+
+  --font-script: 'Alex Brush', cursive;
+  --font-sans:   'Montserrat', sans-serif;
+
+  /* -----------------------------------------------------------
+     FLUID SIZE ENGINE — roughly 2x the previous sizes.
+     Since everything can no longer fit on one screen at this
+     size, the page now scrolls normally (see html/body/.page
+     below) instead of squeezing to fit one view.
+     ----------------------------------------------------------- */
+  --gallery-size: min(90vw, 92vh, 1300px);   /* the circular gallery's own box */
+  --wrapper-size: min(85vw, 54vh, 960px);    /* envelope + its two badges */
+  --lights-size:  min(95vw, 92vh, 1800px);   /* corner fairy-light strands */
+}
+
+/* ================================================================
+   RESET
+   ================================================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  height: auto;
+  max-width: 100vw;
+}
+
+body {
+  overflow-x: hidden;   /* no horizontal scroll */
+  min-height: 100svh;
+  width: 100%;
+  max-width: 100vw;
+  background-color: var(--cream);
+  font-family: var(--font-sans);
+}
+
+/* ================================================================
+   SITE WRAPPER — contains everything (fairy/smoke/lights layers +
+   .page). This is the element that actually clips horizontal
+   overflow, since corner-lights/smoke/fairy are siblings of .page,
+   not children of it — overflow-x on .page alone would never
+   reach them.
+   ================================================================ */
+.site-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: clip;
+  overflow-y: visible;  /* must be explicit — overflow-x: clip alone forces overflow-y to auto, which turns this into an unwanted nested scroll container that traps touch-drag on mobile */
+}
+
+/* ================================================================
+   PAGE LAYOUT (stacks heading + envelope + gallery, normal
+   scrolling flow since content no longer fits one screen)
+   ================================================================ */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding: 4vh 0 12vh;
+  position: relative;   /* needed so z-index below actually applies */
+  z-index: 1;           /* stacks page content above the smoke layer */
+  width: 100%;
+  max-width: 100vw;
+}
+.wrapper {
+  position: relative;
+  width: var(--wrapper-size);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ================================================================
+   ENVELOPE IMAGE
+   ================================================================ */
+.envelope-img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  opacity: 0;
+  transform: scale(0.92) translateY(14px);
+  animation: envelope-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+}
+
+@keyframes envelope-settle {
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ================================================================
+   MAIN HEADING
+   ================================================================ */
+.main-heading {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 8vw, 6rem);
+  color: var(--dark-brown);
+  text-align: center;
+  margin-bottom: 4vh;
+  flex-shrink: 0;
+}
+
+/* letters bounce in one at a time */
+.main-heading span:not(.sparkle) {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-25px) rotate(-8deg);
+  animation-name: letter-bounce-in;
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation-fill-mode: forwards;
+}
+
+.main-heading span:not(.sparkle):nth-child(1)  { animation-delay: 0.05s; }
+.main-heading span:not(.sparkle):nth-child(2)  { animation-delay: 0.10s; }
+.main-heading span:not(.sparkle):nth-child(3)  { animation-delay: 0.15s; }
+.main-heading span:not(.sparkle):nth-child(4)  { animation-delay: 0.20s; }
+.main-heading span:not(.sparkle):nth-child(5)  { animation-delay: 0.25s; }
+.main-heading span:not(.sparkle):nth-child(6)  { animation-delay: 0.30s; }
+.main-heading span:not(.sparkle):nth-child(7)  { animation-delay: 0.35s; }
+.main-heading span:not(.sparkle):nth-child(8)  { animation-delay: 0.40s; }
+.main-heading span:not(.sparkle):nth-child(9)  { animation-delay: 0.45s; }
+.main-heading span:not(.sparkle):nth-child(10) { animation-delay: 0.50s; }
+.main-heading span:not(.sparkle):nth-child(11) { animation-delay: 0.55s; }
+.main-heading span:not(.sparkle):nth-child(12) { animation-delay: 0.60s; }
+.main-heading span:not(.sparkle):nth-child(13) { animation-delay: 0.65s; }
+.main-heading span:not(.sparkle):nth-child(14) { animation-delay: 0.70s; }
+.main-heading span:not(.sparkle):nth-child(15) { animation-delay: 0.75s; }
+.main-heading span:not(.sparkle):nth-child(16) { animation-delay: 0.80s; }
+.main-heading span:not(.sparkle):nth-child(17) { animation-delay: 0.85s; }
+.main-heading span:not(.sparkle):nth-child(18) { animation-delay: 0.90s; }
+.main-heading span:not(.sparkle):nth-child(19) { animation-delay: 0.95s; }
+.main-heading span:not(.sparkle):nth-child(20) { animation-delay: 1.00s; }
+.main-heading span:not(.sparkle):nth-child(21) { animation-delay: 1.05s; }
+
+@keyframes letter-bounce-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-25px) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(4px) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* underline: tapered gold line with a small diamond ornament */
+.main-heading::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, transparent, var(--terracotta) 15%, var(--terracotta) 85%, transparent);
+  transform: translateX(-50%);
+  animation: underline-grow 0.9s ease-out 1.2s forwards;
+}
+
+.main-heading::before {
+  content: '◆';
+  position: absolute;
+  bottom: -23px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  font-size: 0.6rem;
+  color: var(--terracotta);
+  opacity: 0;
+  animation: ornament-pop 0.5s ease-out 1.9s forwards;
+}
+
+@keyframes underline-grow {
+  from { width: 0; }
+  to   { width: 50%; }
+}
+
+@keyframes ornament-pop {
+  0%   { opacity: 0; transform: translateX(-50%) scale(0) rotate(-90deg); }
+  70%  { opacity: 1; transform: translateX(-50%) scale(1.2) rotate(0deg); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1) rotate(0deg); }
+}
+
+/* twinkling sparkles around the heading */
+.sparkle {
+  position: absolute;
+  color: var(--terracotta);
+  opacity: 0;
+  animation: sparkle-twinkle 2s ease-in-out infinite;
+}
+
+.sparkle--1 { top: -10px; left: -30px;  font-size: 1.2rem; animation-delay: 1.3s; }
+.sparkle--2 { top: 10px;  right: -35px; font-size: 1rem;   animation-delay: 1.7s; }
+.sparkle--3 { bottom: -25px; right: 10px; font-size: 0.9rem; animation-delay: 2.1s; }
+
+@keyframes sparkle-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1.1) rotate(15deg); }
+}
+
+/* ================================================================
+   BADGES — RSVP + Details, pop in after the envelope settles
+   ================================================================ */
+.rsvp-badge,
+.details-badge {
+  opacity: 0;
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation-fill-mode: forwards;
+}
+
+.rsvp-badge {
+  animation-name: badge-pop-left;
+  animation-delay: 1.75s;
+}
+
+.details-badge {
+  animation-name: badge-pop-right;
+  animation-delay: 1.95s;
+}
+
+@keyframes badge-pop-left {
+  from { opacity: 0; transform: rotate(-6deg) scale(0.4); }
+  to   { opacity: 1; transform: rotate(-6deg) scale(1); }
+}
+
+@keyframes badge-pop-right {
+  from { opacity: 0; transform: scale(0.4); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ================================================================
+   GALLERY — circular photo layout
+   Every measurement below is a calc() off --gallery-size, so the
+   whole circle (frames, radius, labels) scales as one unit and
+   always stays inside its own box.
+   ================================================================ */
+.gallery {
+  position: relative;
+  width: var(--gallery-size);
+  height: var(--gallery-size);
+  margin-top: 8vh;
+  margin-bottom: calc(var(--gallery-size) * 0.2); /* buffer so bottom frames stay reachable when scrolling */
+  flex-shrink: 0;
+}
+
+.frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(var(--gallery-size) * 0.20);
+  background: #fff;
+  padding: calc(var(--gallery-size) * 0.016)
+           calc(var(--gallery-size) * 0.016)
+           calc(var(--gallery-size) * 0.05)
+           calc(var(--gallery-size) * 0.016);
+  border-radius: 5px;
+  box-shadow: 0 10px 24px rgba(122, 46, 39, 0.2);
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  opacity: 0;
+  animation: frame-fade-in 0.7s ease forwards;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+@keyframes frame-fade-in {
+  to { opacity: 1; }
+}
+
+.frame-label {
+  position: absolute;
+  bottom: calc(var(--gallery-size) * 0.012);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: calc(var(--gallery-size) * 0.036);
+  color: var(--dark-brown);
+}
+
+.frame--btn {
+  cursor: pointer;
+}
+
+/* positions: 4 frames evenly spaced around a circle (90 degrees
+   apart), radius = 33% of the gallery box, starting at 12 o'clock
+   and going clockwise. Photo 4 was removed, so this is re-spaced
+   from the original 5-frame/72-degree layout. */
+.frame--1 { transform: translate(-50%, -50%) rotate(-6deg)
+            translate(0, calc(var(--gallery-size) * -0.24)) rotate(6deg); animation-delay: 2.15s; }               /* 12 o'clock */
+.frame--2 { transform: translate(-50%, -50%) rotate(90deg)
+            translate(0, calc(var(--gallery-size) * -0.24)) rotate(-90deg) rotate(4deg); animation-delay: 2.3s; } /* 3 o'clock */
+.frame--3 { transform: translate(-50%, -50%) rotate(180deg)
+            translate(0, calc(var(--gallery-size) * -0.24)) rotate(-180deg) rotate(-4deg); animation-delay: 2.45s; } /* 6 o'clock */
+.frame--5 { transform: translate(-50%, -50%) rotate(270deg)
+            translate(0, calc(var(--gallery-size) * -0.24)) rotate(-270deg) rotate(-5deg); animation-delay: 2.6s; } /* 9 o'clock */
+
+.frame:hover {
+  box-shadow: 0 14px 32px rgba(122, 46, 39, 0.3);
+  z-index: 5;
+}
+
+/* hover states written separately so they don't fight the position transform */
+.frame--1:hover { transform: translate(-50%, -50%) rotate(-6deg) translate(0, calc(var(--gallery-size) * -0.24)) rotate(6deg) scale(1.08); }
+.frame--2:hover { transform: translate(-50%, -50%) rotate(90deg) translate(0, calc(var(--gallery-size) * -0.24)) rotate(-90deg) rotate(4deg) scale(1.08); }
+.frame--3:hover { transform: translate(-50%, -50%) rotate(180deg) translate(0, calc(var(--gallery-size) * -0.24)) rotate(-180deg) rotate(-4deg) scale(1.08); }
+.frame--5:hover { transform: translate(-50%, -50%) rotate(270deg) translate(0, calc(var(--gallery-size) * -0.24)) rotate(-270deg) rotate(-5deg) scale(1.08); }
+
+
+
+
+/* ================================================================
+   click for more details
+   ================================================================ */
+
+.details-badge {
+  position: absolute;
+  bottom: calc(var(--wrapper-size) * -0.12);
+  right: calc(var(--wrapper-size) * -0.08);
+  width: calc(var(--wrapper-size) * 0.34);
+  height: calc(var(--wrapper-size) * 0.34);
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--terracotta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(122, 46, 39, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.details-badge:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 26px rgba(122, 46, 39, 0.3);
+}
+
+.details-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.details-line1 {
+  font-family: var(--font-sans);
+  font-size: calc(var(--wrapper-size) * 0.028);
+  letter-spacing: 1.5px;
+  color: var(--sienna);
+  font-weight: 500;
+}
+
+.details-line2 {
+  font-family: var(--font-script);
+  font-size: calc(var(--wrapper-size) * 0.075);
+  color: var(--dark-brown);
+  margin-top: 2px;
+}
+
+/* optional: slow continuous rotation ring effect, gives it a subtle "badge" feel */
+.details-badge::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px dashed var(--terracotta);
+  opacity: 0.5;
+  animation: badge-spin 20s linear infinite;
+}
+
+@keyframes badge-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ================================================================
+   rsvp
+   ================================================================ */
+
+.rsvp-badge {
+  position: absolute;
+  bottom: calc(var(--wrapper-size) * -0.12);
+  left: calc(var(--wrapper-size) * -0.08);
+  width: calc(var(--wrapper-size) * 0.28);
+  padding: calc(var(--wrapper-size) * 0.032) calc(var(--wrapper-size) * 0.022);
+  background: var(--cream);
+  border: 2px solid var(--terracotta);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(122, 46, 39, 0.2);
+  transform: rotate(-6deg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rsvp-badge:hover {
+  transform: rotate(-6deg) scale(1.06);
+  box-shadow: 0 12px 26px rgba(122, 46, 39, 0.3);
+}
+
+.rsvp-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.rsvp-line1 {
+  font-family: var(--font-sans);
+  font-size: calc(var(--wrapper-size) * 0.03);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--sienna);
+  font-weight: 500;
+}
+
+.rsvp-line2 {
+  font-family: 'Playfair Display', serif;
+  font-size: calc(var(--wrapper-size) * 0.07);
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--dark-brown);
+  margin: 3px 0;
+  line-height: 1;
+}
+
+.rsvp-line3 {
+  font-family: var(--font-sans);
+  font-size: calc(var(--wrapper-size) * 0.03);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--sienna);
+  font-weight: 500;
+}
+
+
+
+
+/* ================================================================
+   FAIRY LIGHTS — top corners
+   ================================================================ */
+.corner-lights {
+  position: absolute;
+  top: calc(var(--lights-size) * -0.22);
+  width: var(--lights-size);
+  z-index: 999;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(255, 162, 0, 0.63));
+
+  opacity: 0;
+  animation: lights-fade-in 1.2s ease 0.2s forwards;
+}
+
+@keyframes lights-fade-in {
+  to { opacity: 1; }
+}
+
+.corner-lights--left {
+  left: calc(var(--lights-size) * -0.24);
+  transform: scaleX(-1.4) scaleY(1) rotate(52deg);
+}
+
+.corner-lights--right {
+  right: calc(var(--lights-size) * -0.24);
+  transform: scaleX(1.4) scaleY(1) rotate(52deg);
+}
+
+/* ================================================================
+   SAVE-THE-DATE BANNER — three photos with big overlapping date
+   numbers, script names, tagline, and address line
+   ================================================================ */
+.save-date-banner {
+  width: 100%;
+  max-width: 100vw;
+  margin-top: 8vh;
+  padding: 6vh 5vw 8vh;
+  background: var(--cream);
+  text-align: center;
+  overflow-x: clip; /* the numbers overlap slightly past photo edges by design; keep that contained */
+}
+
+.banner-photos {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 5vw;
+  margin-bottom: 4vh;
+  flex-wrap: nowrap;
+}
+
+.banner-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 0;
+  max-width: 320px;
+}
+
+.banner-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 12px 28px rgba(122, 46, 39, 0.22);
+}
+
+.banner-number {
+  margin-top: 2vh;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  color: var(--sienna);
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.banner-names {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  color: var(--text-dark);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  margin-bottom: 2vh;
+}
+
+.banner-tagline {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  line-height: 1.6;
+  margin-bottom: 2vh;
+}
+
+.banner-address {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-size: clamp(0.75rem, 1.6vw, 0.95rem);
+  color: var(--sienna);
+  padding-top: 1.5vh;
+}
+
+.banner-address::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--terracotta), transparent);
+}
+
+/* ================================================================
+   SCROLL-TRIGGERED REVEALS — banner section, handled by
+   mainpage.js via IntersectionObserver. Hidden until the
+   .is-in-view class is added, then transitions in.
+   ================================================================ */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.banner-photos .reveal-on-scroll:nth-child(1) { transition-delay: 0s; }
+.banner-photos .reveal-on-scroll:nth-child(2) { transition-delay: 0.12s; }
+.banner-photos .reveal-on-scroll:nth-child(3) { transition-delay: 0.24s; }
+
+.banner-names.reveal-on-scroll   { transition-delay: 0.3s; }
+.banner-tagline.reveal-on-scroll { transition-delay: 0.4s; }
+.banner-address.reveal-on-scroll { transition-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* on narrow phones, stack photos into a single column so each
+   stays large enough to see instead of squeezing 3-across */
+@media (max-width: 500px) {
+  .banner-photos {
+    flex-direction: column;
+    align-items: center;
+    gap: 5vh;
+  }
+
+  .banner-photo {
+    max-width: 260px;
+    width: 100%;
+  }
+}
+/* ================================================================
+   GALLERY — MOBILE OVERRIDE
+   The circular layout shrinks each photo too small to see on
+   narrow screens, so below this width we switch to a simple
+   2-column grid instead — same polaroid look, no overlap, no
+   tiny photos. Now an even 2x2 grid since Photo 4 was removed.
+   ================================================================ */
+@media (max-width: 700px) {
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin-top: 12vh;
+    margin-bottom: 6vh;
+    padding: 0 20px;
+  }
+
+  .frame {
+    position: static;        /* undo the circular absolute positioning */
+    transform: none !important; /* undo the rotation/translate math from desktop */
+    width: 100%;
+  }
+
+  .frame:hover,
+  .frame--1:hover,
+  .frame--2:hover,
+  .frame--3:hover,
+  .frame--4:hover,
+  .frame--5:hover {
+    transform: none !important;
+  }
+
+  .frame-label {
+    position: static;
+    margin-top: 8px;
+    font-size: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-img,
+  .rsvp-badge,
+  .details-badge,
+  .frame,
+  .corner-lights {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

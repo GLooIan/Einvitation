@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Details</title>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mainpage.css">
+<link rel="stylesheet" href="effects.css">
+<link rel="stylesheet" href="details.css">
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <div id="fairy-layer"></div>
+
+  <div class="smoke-layer">
+    <img src="assets/smoke.png" class="smoke smoke--1" alt="">
+    <img src="assets/smoke.png" class="smoke smoke--2" alt="">
+    <img src="assets/smoke.png" class="smoke smoke--3" alt="">
+  </div>
+
+  <img src="assets/light.png" class="corner-lights corner-lights--left" alt="">
+  <img src="assets/light.png" class="corner-lights corner-lights--right" alt="">
+
+  <div class="details-page">
+
+    <a href="mainpage.html" class="back-link" id="back-link">&larr; Back</a>
+
+    <h1 class="details-heading">Wedding Details</h1>
+    <p class="details-subheading">Abby &amp; Kenneth &middot; August 22, 2026</p>
+
+    <!-- ============ COUNTDOWN ============ -->
+    <section class="countdown" id="countdown">
+      <div class="countdown-box">
+        <span class="countdown-number" id="cd-days">00</span>
+        <span class="countdown-label">Days</span>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-number" id="cd-hours">00</span>
+        <span class="countdown-label">Hours</span>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-number" id="cd-minutes">00</span>
+        <span class="countdown-label">Minutes</span>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-number" id="cd-seconds">00</span>
+        <span class="countdown-label">Seconds</span>
+      </div>
+    </section>
+
+    <!-- ============ VENUES ============ -->
+    <section class="venues">
+      <h2 class="section-title">Venues</h2>
+      <div class="venue-card">
+        <img src="assets/church1.jpg" alt="Our Lady of the Pillar Parish Church" class="venue-photo">
+        <span class="venue-icon">&#10047;</span>
+        <h2 class="venue-title">Ceremony</h2>
+        <p class="venue-name">Our Lady of the Pillar Parish Church</p>
+        <p class="venue-time">Time: <span class="edit-me">[add ceremony time]</span></p>
+      </div>
+      <div class="venue-card">
+        <img src="assets/venue.png" alt="Meili Garden Farm, Morong, Bataan" class="venue-photo">
+        <span class="venue-icon">&#10047;</span>
+        <h2 class="venue-title">Reception</h2>
+        <p class="venue-name">Meili Garden Farm, Morong, Bataan</p>
+        <p class="venue-time">Time: <span class="edit-me">[add reception time]</span></p>
+      </div>
+    </section>
+
+    <!-- ============ DIRECTIONS ============ -->
+    <section class="directions">
+      <h2 class="section-title">Getting There</h2>
+      <div class="map-cards">
+        <div class="map-card">
+          <h3 class="map-card-title">Ceremony</h3>
+          <p class="map-card-address">Our Lady of the Pillar Parish Church</p>
+          <div class="map-embed">
+            <iframe
+              src="https://www.google.com/maps?q=Our+Lady+of+the+Pillar+Parish+Church&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Our+Lady+of+the+Pillar+Parish+Church" target="_blank" rel="noopener" class="map-link">Get Directions &rarr;</a>
+        </div>
+        <div class="map-card">
+          <h3 class="map-card-title">Reception</h3>
+          <p class="map-card-address">Meili Garden Farm, Morong, Bataan</p>
+          <div class="map-embed">
+            <iframe
+              src="https://www.google.com/maps?q=Meili+Garden+Farm+Morong+Bataan&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Meili+Garden+Farm+Morong+Bataan" target="_blank" rel="noopener" class="map-link">Get Directions &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TIMELINE ============ -->
+    <section class="timeline">
+      <h2 class="section-title">Schedule of Events</h2>
+      <div class="timeline-list">
+        <div class="timeline-item">
+          <span class="timeline-time edit-me">[time]</span>
+          <span class="timeline-event">Guest Arrival</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time edit-me">[time]</span>
+          <span class="timeline-event">Ceremony</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time edit-me">[time]</span>
+          <span class="timeline-event">Cocktail Hour</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time edit-me">[time]</span>
+          <span class="timeline-event">Reception &amp; Dinner</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time edit-me">[time]</span>
+          <span class="timeline-event">Toasts &amp; Speeches</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time edit-me">[time]</span>
+          <span class="timeline-event">First Dance</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time edit-me">[time]</span>
+          <span class="timeline-event">Cake Cutting</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time edit-me">[time]</span>
+          <span class="timeline-event">Dancing &amp; Celebration</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time edit-me">[time]</span>
+          <span class="timeline-event">Send-off</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DRESS CODE ============ -->
+    <section class="dress-code">
+      <h2 class="section-title">Dress Code</h2>
+      <div class="dress-swatches">
+        <span class="swatch swatch--sage"></span>
+        <span class="swatch swatch--black"></span>
+        <span class="swatch swatch--brown"></span>
+      </div>
+      <div class="dress-columns">
+        <div class="dress-column">
+          <img src="assets/male.png" alt="Gentlemen attire example" class="dress-photo">
+          <h3>Gentlemen</h3>
+          <p>Sage green top, black slacks, black shoes</p>
+        </div>
+        <div class="dress-column">
+          <img src="assets/female.png" alt="Ladies attire example" class="dress-photo">
+          <h3>Ladies</h3>
+          <p>Sage green dress, brown shoes</p>
+        </div>
+        <div class="dress-column">
+          <img src="assets/ninong.png" alt="Ninong &amp; Ninang attire example" class="dress-photo">
+          <h3>Ninong &amp; Ninang</h3>
+          <p class="edit-me">[add Ninong &amp; Ninang attire]</p>
+        </div>
+        <div class="dress-column">
+          <img src="assets/ninang.png" alt="Guest attire example" class="dress-photo">
+          <h3>Guests</h3>
+          <p class="edit-me">[add guest attire]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RSVP REMINDER ============ -->
+    <section class="rsvp-reminder">
+      <h2 class="section-title">Kindly RSVP</h2>
+      <p>We'd love to celebrate with you — please let us know if you can make it.</p>
+      <a href="rsvp.html" class="rsvp-cta">RSVP Here</a>
+    </section>
+
+  </div>
+
+</div>
+<script src="mainpage.js"></script>
+<script src="details.js"></script>
+<script src="back-nav.js"></script>
+</body>
+</html>
